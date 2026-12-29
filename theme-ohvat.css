@@ -89,15 +89,15 @@ body {
 .ohv-logo-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   color: #f6f9f2;
   transition: transform 0.28s var(--lnd-ease), filter 0.28s var(--lnd-ease);
 }
 
 .ohv-logo-icon {
   display: block;
-  height: 36px;
-  width: 36px;
+  height: 48px;
+  width: 48px;
   object-fit: contain;
   mix-blend-mode: screen;
   filter: drop-shadow(0 0 14px rgba(200, 255, 0, 0.35));
@@ -117,8 +117,8 @@ body {
 }
 
 .lnd-footer__brand .ohv-logo-icon {
-  height: 44px;
-  width: 44px;
+  height: 58px;
+  width: 58px;
 }
 
 .lnd-footer__brand .ohv-logo-word {
@@ -134,8 +134,8 @@ body {
 }
 
 .ohv-modal__logo-wrap .ohv-logo-icon {
-  height: 32px;
-  width: 32px;
+  height: 42px;
+  width: 42px;
 }
 
 .ohv-modal__logo-wrap .ohv-logo-word {
@@ -274,15 +274,15 @@ h3 .ohv-word-svg,
   box-shadow: 0 16px 46px rgba(139, 83, 254, 0.64), 0 0 34px rgba(200, 255, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.48) !important;
 }
 
-/* Hero stats: 10× and 0 ₽ in Electric Violet, −90% in Neon Lime */
+/* Hero stats: all 3 values (10×, −90%, 0 ₽) in Electric Violet */
 .lnd-hero__stat dt {
   color: #a77bff;
   text-shadow: 0 0 22px rgba(139, 83, 254, 0.38);
 }
 
 .lnd-hero__stat:nth-child(2) dt {
-  color: #c8ff00;
-  text-shadow: 0 0 22px rgba(200, 255, 0, 0.32);
+  color: #a77bff;
+  text-shadow: 0 0 22px rgba(139, 83, 254, 0.38);
 }
 
 .lnd-hero__stat:nth-child(3) dt {
@@ -1184,8 +1184,8 @@ section[id] {
 
 @media (max-width: 520px) {
   .ohv-logo-icon {
-    height: 30px;
-    width: 30px;
+    height: 40px;
+    width: 40px;
   }
   .ohv-logo-word {
     height: 16px;
