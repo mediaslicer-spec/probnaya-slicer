@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/ohvat-icon-180.png" />
+    <title>ОХВАТ — ИИ-монтаж Reels, Shorts и TikTok на миллион просмотров</title>
+    <meta name="description" content="Миллион просмотров начинается с одного видео. Загрузи сырой ролик — ИИ-режиссёр ОХВАТ вырежет паузы, поставит кадр 9:16, добавит субтитры и звук, чтобы блог рос и приносил первые миллионы." />
+    <meta name="theme-color" content="#050605" />
+    <meta name="application-name" content="ОХВАТ" />
+    <meta name="apple-mobile-web-app-title" content="ОХВАТ" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="preload" href="./fonts/unbounded-cyrillic-800-normal--HlTIRd4.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/inter-cyrillic-wght-normal-DqGufNeO.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./theme-ohvat.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ОХВАТ" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="ОХВАТ — миллион просмотров начинается с одного видео" />
+    <meta property="og:description" content="ИИ-монтаж вертикальных роликов для блогеров: больше просмотров, аудитории и первые миллионы быстрее и проще." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "#organization",
+            "name": "ОХВАТ"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "#app",
+            "name": "ОХВАТ",
+            "applicationCategory": "MultimediaApplication",
+            "applicationSubCategory": "Видеоредактор",
+            "operatingSystem": "Web, iOS, iPadOS, macOS, Android",
+            "description": "ИИ-монтаж Reels, Shorts, TikTok и VK Клипов для блогеров, которые хотят расти по просмотрам, аудитории и доходу.",
+            "inLanguage": "ru",
+            "offers": [
+              { "@type": "Offer", "name": "Бесплатный старт", "price": 0, "priceCurrency": "RUB" },
+              { "@type": "Offer", "name": "Старт", "description": "10 роликов, 240 токенов", "price": 1490, "priceCurrency": "RUB" },
+              { "@type": "Offer", "name": "Для активных", "description": "25 роликов, 590 токенов", "price": 3490, "priceCurrency": "RUB" },
+              { "@type": "Offer", "name": "Контент-завод", "description": "50 роликов, 1170 токенов", "price": 6490, "priceCurrency": "RUB" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <a class="lnd-skip" href="#main">Перейти к содержимому</a>
+
+      <!-- HEADER -->
+      <header class="lnd-header lnd-header--over-dark">
+        <div class="lnd-wrap lnd-header__inner">
+          <a class="lnd-logo" href="#top" aria-label="ОХВАТ — на главную">
+            <img src="./assets/ohvat-logo.png" alt="ОХВАТ" class="ohv-logo-img" width="170" height="51" />
+          </a>
+
+          <nav class="lnd-header__nav" aria-label="ОХВАТ">
+            <a class="lnd-link" href="#how">Как работает</a>
+            <a class="lnd-link" href="#editor">Редактор</a>
+            <a class="lnd-link" href="#studios">Студии</a>
+            <a class="lnd-link" href="#devices">Устройства</a>
+            <a class="lnd-link" href="#pricing">Цены</a>
+            <a class="lnd-link" href="#faq">Вопросы</a>
+          </nav>
+
+          <div class="lnd-header__actions">
+            <button type="button" class="lnd-link lnd-header__login" data-open-modal="login" style="background:none;border:0;cursor:pointer;font-family:inherit">Войти</button>
+            <button type="button" class="lnd-btn lnd-btn--primary lnd-btn--small lnd-header__start" data-open-modal="start" data-modal-label="Бесплатный первый ролик" data-lnd-magnetic="true" data-lnd-shine="true">Создать видео</button>
+            <button type="button" class="lnd-icon-btn lnd-header__burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            </button>
+          </div>
+        </div>
+        <span class="lnd-scroll-progress" aria-hidden="true"></span>
+      </header>
+
+      <!-- MOBILE MENU -->
+      <nav id="mobile-menu" class="lnd-menu" aria-label="Меню" aria-hidden="true" inert>
+        <div class="lnd-menu__inner">
+          <ul class="lnd-menu__links">
+            <li style="--i:0"><a class="lnd-menu__link" href="#how"><span>Как работает</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+            <li style="--i:1"><a class="lnd-menu__link" href="#editor"><span>Редактор</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+            <li style="--i:2"><a class="lnd-menu__link" href="#studios"><span>Студии</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+            <li style="--i:3"><a class="lnd-menu__link" href="#devices"><span>Устройства</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+            <li style="--i:4"><a class="lnd-menu__link" href="#pricing"><span>Цены</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+            <li style="--i:5"><a class="lnd-menu__link" href="#faq"><span>Вопросы</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+          </ul>
+          <div class="lnd-menu__foot">
+            <div class="lnd-menu__meta" style="--i:6">
+              <button type="button" class="lnd-menu__login" data-open-modal="login" style="background:none;border:0;cursor:pointer;font-family:inherit">Войти</button>
+              <span class="lnd-menu__lang" style="color:#c8ff00">@ohvatapp</span>
+            </div>
+            <div class="lnd-menu__cta" style="--i:7">
+              <button type="button" class="lnd-btn lnd-btn--primary" data-open-modal="start" data-modal-label="Бесплатный старт" data-lnd-magnetic="true" data-lnd-shine="true">Создать видео бесплатно</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main id="main">
+        <div class="lnd-home">
+          <div class="lnd-atmo" aria-hidden="true"><canvas class="lnd-atmo__canvas"></canvas></div>
+
+          <!-- HERO -->
+          <section class="lnd-hero lnd-cinema" id="top">
+            <div class="lnd-wrap lnd-hero__shell">
+              <div class="lnd-hero__grid">
+                <div class="lnd-hero__text">
+                  <div class="ohv-kicker">
+                    <span class="ohv-kicker__dot" aria-hidden="true"></span>
+                    <span>ИИ-монтаж для блогеров и креаторов</span>
+                  </div>
+
+                  <h1 class="lnd-hero__title">Миллион просмотров <span class="ohv-accent">начинается с одного видео.</span></h1>
+
+                  <p class="lnd-hero__lead">Твоя возможность стать популярным и заработать первые миллионы на блоге. Загрузи сырой ролик — ИИ-режиссёр ОХВАТ вырежет паузы, поставит динамичный кадр 9:16, добавит субтитры и звук, чтобы видео залетали в рекомендации.</p>
+
+                  <div class="lnd-hero__actions">
+                    <button type="button" class="lnd-btn lnd-btn--primary lnd-hero__btn-primary" data-open-modal="start" data-modal-label="Первый вирусный ролик — 0 ₽" data-lnd-magnetic="true" data-lnd-shine="true">
+                      <span>Создать видео бесплатно</span>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                    </button>
+                    <a class="lnd-btn lnd-btn--ghost lnd-hero__btn-secondary" href="#editor">Смотреть редактор</a>
+                  </div>
+
+                  <dl class="lnd-hero__stats">
+                    <div class="lnd-hero__stat">
+                      <dt>10×</dt>
+                      <dd>быстрее путь к первым миллионам</dd>
+                    </div>
+                    <div class="lnd-hero__stat">
+                      <dt>−90%</dt>
+                      <dd>времени на рутину и монтаж</dd>
+                    </div>
+                    <div class="lnd-hero__stat">
+                      <dt>0 ₽</dt>
+                      <dd>первый вирусный ролик</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <!-- 3-Phone Neon Lime Showcase (inspired by Reference 2) -->
+                <div class="lnd-hero__visual">
+                  <div class="ohv-phones-stage" role="group" aria-label="Примеры роликов, смонтированных в ОХВАТ">
+                    <div class="ohv-phones-orbit" aria-hidden="true"></div>
+                    <div class="ohv-phones-floor" aria-hidden="true"></div>
+
+                    <button type="button" class="ohv-phone ohv-phone--left" data-open-modal="start" data-modal-label="Сценарий: нарезка подкаста и Reels" aria-label="Пример ролика: нарезка без пауз">
+                      <div class="ohv-phone__screen">
+                        <span class="ohv-phone__notch" aria-hidden="true"></span>
+                        <img src="./media/scenes/speaker-trim-v1.webp" alt="Блогер в Reels без пауз и оговорок" width="480" height="854" loading="eager" />
+                        <span class="ohv-phone__scrim" aria-hidden="true"></span>
+                        <div class="ohv-phone__caption">Убрал паузы — <span>+340K</span> просмотров</div>
+                        <div class="ohv-phone__progress" aria-hidden="true">
+                          <svg class="ohv-phone__play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                          <span class="ohv-phone__track"><span class="ohv-phone__fill ohv-phone__fill--slow"></span></span>
+                        </div>
+                      </div>
+                    </button>
+
+                    <button type="button" class="ohv-phone ohv-phone--center" data-open-modal="start" data-modal-label="Сценарий: вирусный ролик 9:16" aria-label="Пример ролика: 1,2 млн просмотров">
+                      <div class="ohv-phone__screen">
+                        <span class="ohv-phone__notch" aria-hidden="true"></span>
+                        <img src="./media/scenes/speaker-captions-v1.webp" alt="Вирусный ролик с неоновыми субтитрами ОХВАТ" width="480" height="854" loading="eager" fetchpriority="high" />
+                        <span class="ohv-phone__scrim" aria-hidden="true"></span>
+                        <div class="ohv-phone__top-tag">
+                          <span class="ohv-phone__live"><i></i>В ТОПЕ</span>
+                        </div>
+                        <svg class="ohv-phone__spark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                          <path d="M8 22L14 6" stroke="#c8ff00" stroke-width="3.2" stroke-linecap="round"/>
+                          <path d="M15 24L24 12" stroke="#deff4d" stroke-width="3.2" stroke-linecap="round"/>
+                          <path d="M19 27L28 21" stroke="#c8ff00" stroke-width="3.2" stroke-linecap="round"/>
+                        </svg>
+                        <div class="ohv-phone__metrics" aria-hidden="true">
+                          <div class="ohv-phone__metric">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                            <span>1,2M</span>
+                          </div>
+                          <div class="ohv-phone__metric">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            <span>4,8K</span>
+                          </div>
+                          <div class="ohv-phone__metric">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                          </div>
+                        </div>
+                        <div class="ohv-phone__caption">Твой первый <span>миллион</span> просмотров</div>
+                        <div class="ohv-phone__progress" aria-hidden="true">
+                          <svg class="ohv-phone__play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                          <span class="ohv-phone__track"><span class="ohv-phone__fill"></span></span>
+                        </div>
+                      </div>
+                    </button>
+
+                    <button type="button" class="ohv-phone ohv-phone--right" data-open-modal="start" data-modal-label="Сценарий: динамичный зум и акценты" aria-label="Пример ролика: автонаезд на ключевой фразе">
+                      <div class="ohv-phone__screen">
+                        <span class="ohv-phone__notch" aria-hidden="true"></span>
+                        <img src="./media/scenes/speaker-zoom-v1.webp" alt="Крупный план блогера с умным зумом" width="480" height="854" loading="eager" />
+                        <span class="ohv-phone__scrim" aria-hidden="true"></span>
+                        <div class="ohv-phone__caption">Выходи <span>в топ</span> с первого дня</div>
+                        <div class="ohv-phone__progress" aria-hidden="true">
+                          <svg class="ohv-phone__play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                          <span class="ohv-phone__track"><span class="ohv-phone__fill ohv-phone__fill--alt"></span></span>
+                        </div>
+                      </div>
+                    </button>
+
+                    <div class="ohv-float-badge" aria-hidden="true">
+                      <span>⚡ Средний рост удержания</span>
+                      <b>+64%</b>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Platform strip matching Reference 2 -->
+              <div class="lnd-hero__metrics">
+                <div class="lnd-hero__platforms">
+                  <span class="lnd-hero__platforms-icons" aria-hidden="true">
+                    <span class="ohv-plat ohv-plat--ig" title="Instagram Reels">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    </span>
+                    <span class="ohv-plat ohv-plat--tt" title="TikTok">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+                    </span>
+                    <span class="ohv-plat ohv-plat--yt" title="YouTube Shorts">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.94C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.45A2.75 2.75 0 0 0 2.42 7.19C2 8.9 2 12 2 12s0 3.1.42 4.81a2.75 2.75 0 0 0 1.94 1.94c1.71.45 7.64.45 7.64.45s5.93 0 7.64-.45a2.75 2.75 0 0 0 1.94-1.94C22 15.1 22 12 22 12s0-3.1-.42-4.81zM10 15.25V8.75L15.6 12 10 15.25z"/></svg>
+                    </span>
+                    <span class="ohv-plat ohv-plat--vk" title="VK Клипы">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.78 16.5c-4.74 0-7.44-3.25-7.56-8.65h2.37c.08 3.96 1.83 5.64 3.22 5.98V7.85h2.23v3.41c1.37-.15 2.81-1.7 3.3-3.41h2.23a6.56 6.56 0 0 1-3.03 4.29 6.79 6.79 0 0 1 3.55 4.36h-2.46a4.27 4.27 0 0 0-3.59-3.07v3.07h-.26z"/></svg>
+                    </span>
+                  </span>
+                  <span>Выходи в топ на любой платформе: Reels, Shorts, TikTok и VK Клипы</span>
+                </div>
+                <a class="lnd-hero__scroll-cue" href="#editor">
+                  <span>Редактор и чат</span>
+                  <span class="lnd-hero__scroll-circle" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- HOW IT WORKS: 4 AI LAYERS -->
+          <section class="lnd-section lnd-exploded" id="how" aria-labelledby="exploded-title">
+            <div class="lnd-wrap lnd-exploded__grid">
+              <div class="lnd-exploded__copy">
+                <div data-lnd-reveal="up">
+                  <h2 class="lnd-h2" id="exploded-title">Формула видео на миллион — <span class="ohv-accent">четыре слоя ИИ</span></h2>
+                  <p class="lnd-lead">Алгоритмы продвигают ролики с высоким удержанием. Пока ты снимаешь контент и строишь личный бренд, ОХВАТ превращает сырой дубль в видео, которое досматривают до конца.</p>
+                </div>
+
+                <div class="lnd-exploded__list" role="group" aria-label="Четыре слоя ИИ">
+                  <button type="button" aria-pressed="false" class="lnd-exploded__row" data-layer-idx="0" data-layer-caption="Автотрекинг удерживает лицо в центре 9:16" style="--layer-accent:#deff4d">
+                    <span class="lnd-exploded__row-head">
+                      <span class="lnd-exploded__dot" aria-hidden="true"></span>
+                      <span class="lnd-exploded__row-title">Умный кадр 9:16</span>
+                      <span class="lnd-exploded__row-tag">9:16 · Face Track</span>
+                    </span>
+                    <span class="lnd-exploded__row-text">Автотрекинг лица и перекадрирование из 16:9 без ручных ключей</span>
+                  </button>
+
+                  <button type="button" aria-pressed="true" class="lnd-exploded__row is-active" data-layer-idx="1" data-layer-caption="Кинетические субтитры держат взгляд до конца" style="--layer-accent:#c8ff00">
+                    <span class="lnd-exploded__row-head">
+                      <span class="lnd-exploded__dot" aria-hidden="true"></span>
+                      <span class="lnd-exploded__row-title">Кинетические субтитры</span>
+                      <span class="lnd-exploded__row-tag">По словам</span>
+                    </span>
+                    <span class="lnd-exploded__row-text">Пословная расшифровка, неоновые акценты и 13 кириллических шрифтов</span>
+                  </button>
+
+                  <button type="button" aria-pressed="false" class="lnd-exploded__row" data-layer-idx="2" data-layer-caption="Графика и зумы усиливают каждый сильный тезис" style="--layer-accent:#9eff33">
+                    <span class="lnd-exploded__row-head">
+                      <span class="lnd-exploded__dot" aria-hidden="true"></span>
+                      <span class="lnd-exploded__row-title">ИИ-графика и переходы</span>
+                      <span class="lnd-exploded__row-tag">Вирусный ритм</span>
+                    </span>
+                    <span class="lnd-exploded__row-text">Анимированные плашки, наезды и динамичные склейки в темп речи</span>
+                  </button>
+
+                  <button type="button" aria-pressed="false" class="lnd-exploded__row" data-layer-idx="3" data-layer-caption="ИИ-сканер режет паузы и чистит голос" style="--layer-accent:#63f542">
+                    <span class="lnd-exploded__row-head">
+                      <span class="lnd-exploded__dot" aria-hidden="true"></span>
+                      <span class="lnd-exploded__row-title">Чистый звук и баланс</span>
+                      <span class="lnd-exploded__row-tag">−14 LUFS</span>
+                    </span>
+                    <span class="lnd-exploded__row-text">Удаление пауз и «эээ», шумоподавление и студийный мастер −14 LUFS</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="lnd-exploded__stage" style="--explode:0.88;--scan:0.52;--dissolve:0.45" aria-hidden="true">
+                <div class="lnd-exploded__halo"></div>
+                <div class="lnd-exploded__rig">
+                  <div class="lnd-exploded__pane lnd-exploded__pane--0">
+                    <img class="lnd-exploded__portrait" src="./media/scenes/speaker-captions-v1.webp" alt="" width="480" height="854" loading="lazy" decoding="async" />
+                    <div class="lnd-exploded__portrait-scrim"></div>
+                  </div>
+                  <div class="lnd-exploded__pane lnd-exploded__pane--1 is-active">
+                    <div class="lnd-exploded__bars">
+                      <span class="is-w" style="width:68%"></span>
+                      <span class="is-c" style="width:82%"></span>
+                      <span class="is-w" style="width:58%"></span>
+                      <span class="is-c" style="width:74%"></span>
+                      <span class="is-w" style="width:64%"></span>
+                      <span class="is-c" style="width:48%"></span>
+                    </div>
+                  </div>
+                  <div class="lnd-exploded__pane lnd-exploded__pane--2">
+                    <svg width="100%" height="100%" viewBox="0 0 220 340" fill="none">
+                      <rect x="28" y="42" width="164" height="58" rx="14" stroke="#c8ff00" stroke-width="2" fill="rgba(200,255,0,0.08)"/>
+                      <rect x="44" y="60" width="90" height="10" rx="5" fill="#deff4d"/>
+                      <rect x="44" y="78" width="128" height="8" rx="4" fill="rgba(255,255,255,0.45)"/>
+                      <circle cx="154" cy="195" r="38" stroke="#c8ff00" stroke-width="2" stroke-dasharray="6 6"/>
+                      <path d="M56 268L110 218L152 246L186 196" stroke="#c8ff00" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="lnd-exploded__pane lnd-exploded__pane--3">
+                    <svg width="100%" height="100%" viewBox="0 0 220 340" fill="none">
+                      <g stroke="#c8ff00" stroke-width="5" stroke-linecap="round">
+                        <line x1="34" y1="150" x2="34" y2="190"/>
+                        <line x1="54" y1="120" x2="54" y2="220"/>
+                        <line x1="74" y1="90" x2="74" y2="250"/>
+                        <line x1="94" y1="132" x2="94" y2="208"/>
+                        <line x1="114" y1="68" x2="114" y2="272"/>
+                        <line x1="134" y1="110" x2="134" y2="230"/>
+                        <line x1="154" y1="140" x2="154" y2="200"/>
+                        <line x1="174" y1="98" x2="174" y2="242"/>
+                        <line x1="194" y1="156" x2="194" y2="184"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="lnd-exploded__shards">
+                    <span class="lnd-exploded__shard is-a"></span>
+                    <span class="lnd-exploded__shard is-b"></span>
+                    <span class="lnd-exploded__dust"></span>
+                  </div>
+                  <div class="lnd-exploded__laser"></div>
+                </div>
+                <div class="lnd-exploded__caption">
+                  <span class="lnd-exploded__caption-dot"></span>
+                  <span id="exploded-caption-text">Кинетические субтитры держат взгляд до конца</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- EDITOR + AI DIRECTOR CHAT -->
+          <section class="lnd-section lnd-cedit" id="editor" aria-labelledby="editor-title">
+            <div class="lnd-wrap">
+              <div class="lnd-cedit__top">
+                <div class="lnd-cedit__intro" data-lnd-reveal="up">
+                  <h2 class="lnd-h2" id="editor-title">Редактор и ИИ-режиссёр <span class="ohv-accent">для взрывных охватов</span></h2>
+                  <p class="lnd-lead">Многодорожечный таймлайн, монтаж прямо по тексту и чат с ИИ. Напиши, что усилить — ОХВАТ вынесет сильный хук в начало и докрутит динамику, чтобы ролик собрал максимум просмотров.</p>
+                </div>
+              </div>
+
+              <div class="lnd-cedit__window" data-lnd-reveal="zoom">
+                <div class="lnd-cedit__stage">
+                  <div class="lnd-cedit__bar" aria-hidden="true">
+                    <span>ОХВАТ Studio</span>
+                    <span class="lnd-cedit__bar-status" id="editor-status">9:16 · Субтитры Поп</span>
+                  </div>
+
+                  <div class="lnd-cedit__canvas">
+                    <div class="lnd-trio" style="--trio-parallax:0" role="group" aria-label="Превью ОХВАТ Studio">
+                      <button type="button" class="lnd-trio__card is-trim is-slot-left" data-mode="trim" aria-pressed="false" aria-label="Убери паузы и вынеси хук в начало">
+                        <span class="lnd-trio__media">
+                          <img class="lnd-trio__img" src="./media/scenes/speaker-trim-v1.webp" alt="Нарезка без пауз" width="480" height="854" loading="lazy" decoding="async" />
+                          <span class="lnd-trio__scrim" aria-hidden="true"></span>
+                          <span class="lnd-trio__edge-flash" aria-hidden="true"></span>
+                          <span class="lnd-trio__badge">Без пауз · −42% воды</span>
+                          <span class="lnd-trio__caps" aria-hidden="true">
+                            <b style="--wi:0">Первый</b>
+                            <b style="--wi:1">миллион</b>
+                            <b style="--wi:2">на</b>
+                            <b class="is-accent" style="--wi:3">рилсах</b>
+                          </span>
+                        </span>
+                      </button>
+
+                      <button type="button" class="lnd-trio__card is-captions is-slot-center is-active" data-mode="captions" aria-pressed="true" aria-label="Сделай крупные неоновые субтитры">
+                        <span class="lnd-trio__media">
+                          <img class="lnd-trio__img" src="./media/scenes/speaker-captions-v1.webp" alt="Неоновые субтитры" width="480" height="854" loading="lazy" decoding="async" />
+                          <span class="lnd-trio__scrim" aria-hidden="true"></span>
+                          <span class="lnd-trio__edge-flash" aria-hidden="true"></span>
+                          <span class="lnd-trio__badge">Акцентные субтитры</span>
+                          <span class="lnd-trio__caps is-pop" aria-hidden="true">
+                            <b style="--wi:0">Миллион</b>
+                            <b style="--wi:1">просмотров</b>
+                            <b class="is-accent" style="--wi:2">с видео</b>
+                          </span>
+                        </span>
+                      </button>
+
+                      <button type="button" class="lnd-trio__card is-zoom is-slot-right" data-mode="zoom" aria-pressed="false" aria-label="Добавь динамичный наезд на главной фразе">
+                        <span class="lnd-trio__media">
+                          <img class="lnd-trio__img" src="./media/scenes/speaker-zoom-v1.webp" alt="Умный зум на ключевой фразе" width="480" height="854" loading="lazy" decoding="async" />
+                          <span class="lnd-trio__scrim" aria-hidden="true"></span>
+                          <span class="lnd-trio__edge-flash" aria-hidden="true"></span>
+                          <span class="lnd-trio__badge">Плавный наезд 118%</span>
+                          <span class="lnd-trio__caps" aria-hidden="true">
+                            <b style="--wi:0">Выходи</b>
+                            <b style="--wi:1">в топ</b>
+                            <b class="is-accent" style="--wi:2">сегодня</b>
+                          </span>
+                        </span>
+                      </button>
+                    </div>
+
+                    <div class="lnd-cedit__transport" aria-hidden="true">
+                      <span class="lnd-cedit__tc" id="editor-tc">00:08 / 00:48</span>
+                      <span class="lnd-cedit__scale" id="editor-scale">100%</span>
+                    </div>
+                  </div>
+
+                  <div class="lnd-cedit__timeline is-captions" id="editor-timeline" aria-hidden="true">
+                    <div class="lnd-cedit__lane">
+                      <span class="lnd-cedit__lane-name">Видео</span>
+                      <div class="lnd-cedit__track-video">
+                        <span class="lnd-cedit__vclip is-cyan" style="flex-grow:2.8"><span class="lnd-cedit__vclip-bar"></span></span>
+                        <span class="lnd-cedit__vclip is-blue" style="flex-grow:2.2"><span class="lnd-cedit__vclip-bar"></span></span>
+                        <span class="lnd-cedit__vclip is-violet" style="flex-grow:2.5"><span class="lnd-cedit__vclip-bar"></span></span>
+                        <span class="lnd-cedit__vclip is-emerald" style="flex-grow:2.5"><span class="lnd-cedit__vclip-bar"></span></span>
+                      </div>
+                    </div>
+                    <div class="lnd-cedit__lane">
+                      <span class="lnd-cedit__lane-name">Субтитры</span>
+                      <div class="lnd-cedit__track-caps is-lit">
+                        <span style="flex-grow:3"></span>
+                        <span style="flex-grow:2"></span>
+                        <span style="flex-grow:3"></span>
+                        <span style="flex-grow:2"></span>
+                      </div>
+                    </div>
+                    <div class="lnd-cedit__lane">
+                      <span class="lnd-cedit__lane-name">Звук</span>
+                      <div class="lnd-cedit__track-audio">
+                        <span class="lnd-wave" aria-hidden="true">
+                          <i style="height:74%"></i><i style="height:41%"></i><i style="height:78%"></i><i style="height:45%"></i>
+                          <i style="height:82%"></i><i style="height:49%"></i><i style="height:86%"></i><i style="height:53%"></i>
+                          <i style="height:90%"></i><i style="height:57%"></i><i style="height:24%"></i><i style="height:61%"></i>
+                          <i style="height:28%"></i><i style="height:65%"></i><i style="height:32%"></i><i style="height:69%"></i>
+                          <i style="height:36%"></i><i style="height:73%"></i><i style="height:40%"></i><i style="height:77%"></i>
+                          <i style="height:44%"></i><i style="height:81%"></i><i style="height:48%"></i><i style="height:85%"></i>
+                          <i style="height:52%"></i><i style="height:89%"></i><i style="height:56%"></i><i style="height:23%"></i>
+                          <i style="height:60%"></i><i style="height:27%"></i><i style="height:64%"></i><i style="height:31%"></i>
+                          <i style="height:68%"></i><i style="height:35%"></i><i style="height:72%"></i><i style="height:39%"></i>
+                          <i style="height:76%"></i><i style="height:43%"></i><i style="height:80%"></i><i style="height:47%"></i>
+                          <i style="height:84%"></i><i style="height:51%"></i><i style="height:88%"></i><i style="height:55%"></i>
+                          <i style="height:22%"></i><i style="height:59%"></i><i style="height:26%"></i><i style="height:63%"></i>
+                        </span>
+                      </div>
+                    </div>
+                    <span class="lnd-cedit__playhead" id="editor-playhead"></span>
+                  </div>
+                </div>
+
+                <div class="lnd-cedit__chat">
+                  <div class="lnd-cedit__chat-head">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+                    <span>Чат с ИИ-режиссёром</span>
+                  </div>
+                  <p class="lnd-cedit__hint">Нажми на команду — превью и таймлайн обновятся</p>
+                  <div class="lnd-cedit__commands" role="tablist" aria-label="Команды для ИИ-режиссёра">
+                    <div class="lnd-cedit__turn" data-mode="trim">
+                      <button type="button" role="tab" aria-selected="false" class="lnd-cedit__prompt" data-mode="trim">
+                        <span>Убери паузы и вынеси хук в начало</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                      </button>
+                      <p class="lnd-cedit__reply" hidden>Вырезал 14 секунд пауз и «эээ», перенёс самый цепляющий тезис на 0:00. Удержание в первые 3 секунды выросло.</p>
+                    </div>
+                    <div class="lnd-cedit__turn is-active" data-mode="captions">
+                      <button type="button" role="tab" aria-selected="true" class="lnd-cedit__prompt" data-mode="captions">
+                        <span>Сделай крупные неоновые субтитры</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                      </button>
+                      <p class="lnd-cedit__reply">Включил крупные субтитры по словам с неоновым акцентом. Шрифт и цвет меняются в один клик.</p>
+                    </div>
+                    <div class="lnd-cedit__turn" data-mode="zoom">
+                      <button type="button" role="tab" aria-selected="false" class="lnd-cedit__prompt" data-mode="zoom">
+                        <span>Добавь динамичный наезд на главной фразе</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                      </button>
+                      <p class="lnd-cedit__reply" hidden>Поставил плавный наезд 118% и звуковой акцент на главной фразе про доход и просмотры — цепляет взгляд с экрана.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lnd-cedit__facts" data-lnd-reveal="up">
+                <div class="lnd-cedit__fact">
+                  <h3>Многодорожечный таймлайн</h3>
+                  <p>Видео, звук, субтитры и графика на отдельных слоях — вручную или одной фразой в чат.</p>
+                </div>
+                <div class="lnd-cedit__fact">
+                  <h3>Правка по тексту за секунды</h3>
+                  <p>Удалил лишнее слово в расшифровке — фрагмент мгновенно вырезался с таймлайна.</p>
+                </div>
+                <div class="lnd-cedit__fact">
+                  <h3>Отмена в один клик</h3>
+                  <p>Любая команда ИИ сохраняет историю: смело экспериментируй с подачей и темпом.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FOUR STUDIOS -->
+          <section class="lnd-section lnd-studios" id="studios" aria-labelledby="studios-title">
+            <div class="lnd-wrap lnd-studios__layout">
+              <div class="lnd-studios__aside" data-lnd-reveal="up">
+                <h2 class="lnd-h2" id="studios-title">Четыре студии — <span class="ohv-accent">твой личный продакшен</span></h2>
+                <p class="lnd-lead">Снимай, монтируй и озвучивай ролики уровня блогеров-миллионников в одном приложении — без команды монтажёров и лишних расходов.</p>
+                <div class="lnd-studios__counts"><span class="lnd-studios__count is-live">4 студии</span></div>
+
+                <div class="lnd-smorph" id="studios-morph" style="--smorph-glow:rgba(200, 255, 0, 0.34);--smorph-ring:rgba(200, 255, 0, 0.52);--smorph-accent:#c8ff00;--smorph-mx:0deg;--smorph-my:0deg">
+                  <div class="lnd-smorph__viewport" aria-hidden="true">
+                    <div class="lnd-smorph__halo"></div>
+                    <div class="ohv-studio-emblem">
+                      <span class="ohv-studio-emblem__ring"></span>
+
+                      <div class="ohv-studio-emblem__item is-current" data-emblem="0" style="--em-accent:#c8ff00">
+                        <div class="ohv-studio-emblem__iconwrap">
+                          <img src="./assets/ohvat-icon.png" alt="" />
+                        </div>
+                        <span class="ohv-studio-emblem__label">ОХВАТ Video</span>
+                        <span class="ohv-studio-emblem__sub">Автомонтаж и хуки</span>
+                      </div>
+
+                      <div class="ohv-studio-emblem__item" data-emblem="1" style="--em-accent:#a3ff47">
+                        <div class="ohv-studio-emblem__iconwrap">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        </div>
+                        <span class="ohv-studio-emblem__label">ОХВАТ Motion</span>
+                        <span class="ohv-studio-emblem__sub">Графика для интеграций</span>
+                      </div>
+
+                      <div class="ohv-studio-emblem__item" data-emblem="2" style="--em-accent:#59f58b">
+                        <div class="ohv-studio-emblem__iconwrap">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2.5"/></svg>
+                        </div>
+                        <span class="ohv-studio-emblem__label">ОХВАТ Camera</span>
+                        <span class="ohv-studio-emblem__sub">Съёмка сразу в проект</span>
+                      </div>
+
+                      <div class="ohv-studio-emblem__item" data-emblem="3" style="--em-accent:#e8ff5a">
+                        <div class="ohv-studio-emblem__iconwrap">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                        </div>
+                        <span class="ohv-studio-emblem__label">ОХВАТ Sound</span>
+                        <span class="ohv-studio-emblem__sub">Трендовый звук и голос</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="lnd-smorph__rail" role="group" aria-label="Выбор студии">
+                    <button type="button" aria-pressed="true" class="lnd-smorph__tab is-active" data-studio-idx="0" style="--tab-accent:#c8ff00"><span class="lnd-smorph__tab-dot" aria-hidden="true"></span><span>Video</span></button>
+                    <button type="button" aria-pressed="false" class="lnd-smorph__tab" data-studio-idx="1" style="--tab-accent:#a3ff47"><span class="lnd-smorph__tab-dot" aria-hidden="true"></span><span>Motion</span></button>
+                    <button type="button" aria-pressed="false" class="lnd-smorph__tab" data-studio-idx="2" style="--tab-accent:#59f58b"><span class="lnd-smorph__tab-dot" aria-hidden="true"></span><span>Camera</span></button>
+                    <button type="button" aria-pressed="false" class="lnd-smorph__tab" data-studio-idx="3" style="--tab-accent:#e8ff5a"><span class="lnd-smorph__tab-dot" aria-hidden="true"></span><span>Sound</span></button>
+                  </div>
+                </div>
+
+                <div class="lnd-studios__aside-cta">
+                  <button type="button" class="lnd-btn lnd-btn--primary" data-open-modal="start" data-modal-label="Доступ ко всем 4 студиям" data-lnd-magnetic="true" data-lnd-shine="true">Начать бесплатно</button>
+                </div>
+              </div>
+
+              <div class="lnd-studios__right">
+                <div class="lnd-studios__mobile-tabs" role="tablist" aria-label="Выбор студии">
+                  <button type="button" role="tab" aria-selected="true" class="lnd-studios__mtab is-active" data-studio-idx="0">Video</button>
+                  <button type="button" role="tab" aria-selected="false" class="lnd-studios__mtab" data-studio-idx="1">Motion</button>
+                  <button type="button" role="tab" aria-selected="false" class="lnd-studios__mtab" data-studio-idx="2">Camera</button>
+                  <button type="button" role="tab" aria-selected="false" class="lnd-studios__mtab" data-studio-idx="3">Sound</button>
+                </div>
+
+                <div class="lnd-studios__list">
+                  <article class="lnd-studio-row is-active" data-studio-idx="0" style="--studio-accent:#c8ff00">
+                    <div class="lnd-studio-row__head">
+                      <span class="ohv-studio-badge" aria-hidden="true">
+                        <img src="./assets/ohvat-icon.png" alt="" />
+                      </span>
+                      <div class="lnd-studio-row__titles">
+                        <h3>ОХВАТ Video</h3>
+                        <p class="lnd-studio-row__tagline">Автомонтаж и ИИ-режиссура на охваты</p>
+                      </div>
+                    </div>
+                    <p class="lnd-studio-row__desc">Превращает сырые дубли, влоги и подкасты в вирусные ролики 9:16 с сильным хуком, чистой речью, неоновыми субтитрами и самопроверкой темпа.</p>
+                    <div class="lnd-studio-row__block">
+                      <span class="lnd-studio-row__label">Возможности</span>
+                      <ul class="lnd-studio-row__features">
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Вырезает паузы, «эээ», оговорки и неудачные дубли по тексту</span></li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Ставит самый сильный хук в первые 3 секунды для удержания</span></li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Субтитры по словам, анимированные плашки, зумы и цветокоррекция</span></li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Самопроверка логики и склеек перед финальной выдачей ролика</span></li>
+                      </ul>
+                    </div>
+                    <p class="lnd-studio-row__audience"><span>Для кого:</span> Блогеры, эксперты, авторы подкастов и контент-заводы</p>
+                  </article>
+
+                  <article class="lnd-studio-row" data-studio-idx="1" style="--studio-accent:#a3ff47">
+                    <div class="lnd-studio-row__head">
+                      <span class="ohv-studio-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                      </span>
+                      <div class="lnd-studio-row__titles">
+                        <h3>ОХВАТ Motion</h3>
+                        <p class="lnd-studio-row__tagline">Рекламные интеграции с дорогой графикой</p>
+                      </div>
+                    </div>
+                    <p class="lnd-studio-row__desc">Собирает промо-ролики и анимированную графику для твоих продуктов и дорогих рекламных интеграций — чтобы бренды платили выше рынка.</p>
+                    <div class="lnd-studio-row__block">
+                      <span class="lnd-studio-row__label">Возможности</span>
+                      <ul class="lnd-studio-row__features">
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Сценарий и раскадровка по короткому брифу или ссылке на товар</span></li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Правки сцен через чат до запуска финального рендера</span></li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Анимированные титры, офферы, переходы и 3D-макеты</span></li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Готовый экспорт под Reels, Shorts и рекламные кабинеты</span></li>
+                      </ul>
+                    </div>
+                    <p class="lnd-studio-row__audience"><span>Для кого:</span> Блогеры с монетизацией, продюсеры, бренды и маркетологи</p>
+                  </article>
+
+                  <article class="lnd-studio-row" data-studio-idx="2" style="--studio-accent:#59f58b">
+                    <div class="lnd-studio-row__head">
+                      <span class="ohv-studio-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2.5"/></svg>
+                      </span>
+                      <div class="lnd-studio-row__titles">
+                        <h3>ОХВАТ Camera</h3>
+                        <p class="lnd-studio-row__tagline">Киношная съёмка сразу в проект</p>
+                      </div>
+                    </div>
+                    <p class="lnd-studio-row__desc">Встроенная камера с ИИ-подсказками света, слежением за лицом и живыми LUT — снимаешь дубль, и он сразу лежит на таймлайне готовый к монтажу.</p>
+                    <div class="lnd-studio-row__block">
+                      <span class="lnd-studio-row__label">Возможности</span>
+                      <ul class="lnd-studio-row__features">
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Контроль экспозиции, баланса белого и композиции во время записи</span></li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Слежение за лицом, живые LUT-профили и гистограмма в кадре</span></li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Режим пульта: второй телефон управляет записью дублей</span></li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Мгновенная отправка в проект без перекидывания гигабайтов</span></li>
+                      </ul>
+                    </div>
+                    <p class="lnd-studio-row__audience"><span>Для кого:</span> Лайфстайл-блогеры, спикеры и мобильные креаторы</p>
+                  </article>
+
+                  <article class="lnd-studio-row" data-studio-idx="3" style="--studio-accent:#e8ff5a">
+                    <div class="lnd-studio-row__head">
+                      <span class="ohv-studio-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                      </span>
+                      <div class="lnd-studio-row__titles">
+                        <h3>ОХВАТ Sound</h3>
+                        <p class="lnd-studio-row__tagline">Качающий саунд, голос и сведение</p>
+                      </div>
+                    </div>
+                    <p class="lnd-studio-row__desc">Генерация музыки без страйков, чистый голос как на петличку за 50 000 ₽, озвучка и финальный баланс громкости −14 LUFS для всех платформ.</p>
+                    <div class="lnd-studio-row__block">
+                      <span class="lnd-studio-row__label">Возможности</span>
+                      <ul class="lnd-studio-row__features">
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Генерация фоновой музыки под ритм ролика без авторских страйков</span></li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Шумоподавление, выравнивание голоса и SFX-акценты на склейках</span></li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Озвучка и клонирование голоса строго с согласия автора</span></li>
+                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg><span>Автоприглушение музыки под речью и мастер −14 LUFS</span></li>
+                      </ul>
+                    </div>
+                    <p class="lnd-studio-row__audience"><span>Для кого:</span> Креаторы, подкастеры, авторы озвучек и продюсерские команды</p>
+                  </article>
+                </div>
+
+                <div class="lnd-studios__mobile-nav">
+                  <div class="lnd-studios__dots">
+                    <button type="button" class="is-active" data-studio-idx="0" aria-label="Video"></button>
+                    <button type="button" data-studio-idx="1" aria-label="Motion"></button>
+                    <button type="button" data-studio-idx="2" aria-label="Camera"></button>
+                    <button type="button" data-studio-idx="3" aria-label="Sound"></button>
+                  </div>
+                  <div class="lnd-studios__arrows">
+                    <button type="button" id="studio-prev" disabled aria-label="Предыдущая студия"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></button>
+                    <button type="button" id="studio-next" aria-label="Следующая студия"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- DEVICES -->
+          <section class="lnd-section lnd-devices" id="devices" aria-labelledby="devices-title">
+            <div class="lnd-wrap lnd-eco-split">
+              <div class="lnd-eco-split__copy">
+                <div data-lnd-reveal="up">
+                  <h2 class="lnd-h2" id="devices-title">Снимай где угодно — <span class="ohv-accent">выходи в топ везде</span></h2>
+                  <p class="lnd-lead">Лови тренды с телефона и собирай ролики в браузере или Telegram Mini App (@ohvatapp). Все проекты синхронизируются мгновенно.</p>
+                </div>
+                <div class="lnd-eco__grid" data-lnd-reveal="up">
+                  <div class="lnd-eco__item">
+                    <h3>Браузер</h3>
+                    <p>Без установки на компьютере и телефоне: ИИ-монтаж, редактор и чат с режиссёром</p>
+                    <button type="button" class="lnd-btn lnd-btn--ghost lnd-btn--small" data-open-modal="start" data-modal-label="Запуск ОХВАТ в браузере" data-lnd-magnetic="true" data-lnd-shine="true">Открыть в браузере</button>
+                  </div>
+                  <div class="lnd-eco__item">
+                    <h3>Telegram</h3>
+                    <p>Вход за секунду через Mini App и уведомления о готовности от @ohvatapp</p>
+                    <button type="button" class="lnd-btn lnd-btn--ghost lnd-btn--small" data-open-modal="start" data-modal-label="Telegram Mini App @ohvatapp">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-right:6px"><path d="M21.9 4.6c.2-.9-.6-1.6-1.4-1.3L2.8 10.1c-.9.3-.9 1.6 0 1.9l4.5 1.4 1.7 5.3c.2.8 1.2 1 1.7.4l2.5-2.5 4.6 3.4c.7.5 1.7.1 1.9-.7l2.2-14.7z"/></svg>Открыть в Telegram
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lnd-eco-split__art" data-lnd-reveal="zoom">
+                <div class="lnd-dev3d" id="devices-3d" style="--dev-tilt-x:0deg;--dev-tilt-y:0deg;--dev-shift-y:0px">
+                  <div class="lnd-dev3d__scene" aria-hidden="true">
+                    <div class="lnd-dev3d__float">
+                      <img class="lnd-dev3d__img" src="./media/scenes/devices-sync-3d-v1.webp" alt="Синхронизация проектов ОХВАТ на ноутбуке и телефоне" width="1200" height="675" loading="lazy" decoding="async" />
+                    </div>
+                  </div>
+                  <p class="lnd-dev3d__status"><span class="lnd-dev3d__dot" aria-hidden="true"></span><span>Проекты синхронизированы</span></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PRICING -->
+          <section class="lnd-section lnd-pricing" id="pricing" aria-labelledby="pricing-title">
+            <div class="lnd-wrap">
+              <div class="lnd-center" data-lnd-reveal="up">
+                <h2 class="lnd-h2" id="pricing-title">Плати за ролики, <span class="ohv-accent">которые приносят охваты</span></h2>
+                <p class="lnd-lead">Без навязанных подписок. Внутренняя валюта — токены: монтаж ролика до 90 секунд стоит 24 токена. В цену входят ИИ-режиссура, правки и экспорт в 9:16.</p>
+              </div>
+
+              <div class="lnd-pricing__grid">
+                <div class="lnd-price lnd-price--free" data-lnd-reveal="up">
+                  <div class="lnd-price__head">
+                    <h3>Бесплатный старт</h3>
+                    <span class="lnd-price__badge lnd-price__badge--muted">Для теста</span>
+                  </div>
+                  <p class="lnd-price__value">0 ₽</p>
+                  <ul>
+                    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>1 проект</li>
+                    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Полный ИИ-монтаж с самопроверкой</li>
+                    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Водяной знак «ОХВАТ»</li>
+                    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>После покупки пакета перерендер без знака бесплатно</li>
+                  </ul>
+                  <button type="button" class="lnd-btn lnd-btn--ghost lnd-price__cta" data-open-modal="plan" data-modal-label="Бесплатный старт — 0 ₽" data-lnd-magnetic="true" data-lnd-shine="true">Начать бесплатно</button>
+                </div>
+
+                <div class="lnd-price" data-lnd-reveal="up" style="--d:80ms">
+                  <div class="lnd-price__head"><h3>Старт</h3></div>
+                  <p class="lnd-price__value">1 490 ₽</p>
+                  <p class="lnd-price__reels"><b>10</b> роликов · 240 токенов</p>
+                  <p class="lnd-price__per">149 ₽ за ролик</p>
+                  <button type="button" class="lnd-btn lnd-btn--ghost lnd-price__cta" data-open-modal="plan" data-modal-label="Пакет «Старт» — 1 490 ₽" data-lnd-magnetic="true" data-lnd-shine="true">Выбрать</button>
+                </div>
+
+                <div class="lnd-price is-popular" data-lnd-reveal="up" style="--d:160ms">
+                  <div class="lnd-price__head">
+                    <h3>Для активных</h3>
+                    <span class="lnd-price__badge">Популярный</span>
+                  </div>
+                  <p class="lnd-price__value">3 490 ₽</p>
+                  <p class="lnd-price__reels"><b>25</b> роликов · 590 токенов</p>
+                  <p class="lnd-price__per">139 ₽ за ролик</p>
+                  <button type="button" class="lnd-btn lnd-btn--primary lnd-price__cta" data-open-modal="plan" data-modal-label="Пакет «Для активных» — 3 490 ₽" data-lnd-magnetic="true" data-lnd-shine="true">Выбрать</button>
+                </div>
+
+                <div class="lnd-price" data-lnd-reveal="up" style="--d:240ms">
+                  <div class="lnd-price__head"><h3>Контент-завод</h3></div>
+                  <p class="lnd-price__value">6 490 ₽</p>
+                  <p class="lnd-price__reels"><b>50</b> роликов · 1170 токенов</p>
+                  <p class="lnd-price__per">129 ₽ за ролик</p>
+                  <button type="button" class="lnd-btn lnd-btn--ghost lnd-price__cta" data-open-modal="plan" data-modal-label="Пакет «Контент-завод» — 6 490 ₽" data-lnd-magnetic="true" data-lnd-shine="true">Выбрать</button>
+                </div>
+              </div>
+
+              <div class="lnd-pricing__custom" data-lnd-reveal="up">
+                <div class="lnd-pricing__custom-copy">
+                  <span class="lnd-pricing__custom-ico" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h.01"/></svg>
+                  </span>
+                  <div>
+                    <b>Нужна своя сумма? Пополнение от 50 токенов</b>
+                    <p>В Кошельке можно докупить любое точное число токенов без привязки к пакету.</p>
+                  </div>
+                </div>
+                <button type="button" class="lnd-btn lnd-btn--ghost lnd-btn--small" data-open-modal="plan" data-modal-label="Пополнение кошелька от 50 токенов" data-lnd-magnetic="true" data-lnd-shine="true">Открыть кошелёк</button>
+              </div>
+
+              <p class="lnd-pricing__note">Правки, цвет, рендер на устройстве и экспорт бесплатны. Если монтаж не получится, токены вернутся автоматически.</p>
+            </div>
+          </section>
+
+          <!-- SCENARIOS -->
+          <section class="lnd-section lnd-scenarios" aria-labelledby="scenarios-title">
+            <div class="lnd-wrap">
+              <div class="lnd-center" data-lnd-reveal="up">
+                <h2 class="lnd-h2" id="scenarios-title">Выходи в топ <span class="ohv-accent">на любой платформе</span></h2>
+              </div>
+
+              <ul class="lnd-topic-links">
+                <li class="lnd-topic-link" data-lnd-reveal="up"><a href="#start" data-open-modal="start" data-modal-label="Монтаж Reels"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg></span><span class="lnd-topic-link__text"><b>Монтаж Reels</b><span>Ролики на миллион за минуты</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+                <li class="lnd-topic-link" data-lnd-reveal="up" style="--d:60ms"><a href="#start" data-open-modal="start" data-modal-label="Монтаж Shorts"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span><span class="lnd-topic-link__text"><b>Монтаж Shorts</b><span>Трафик и подписчики из YouTube</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+                <li class="lnd-topic-link" data-lnd-reveal="up" style="--d:120ms"><a href="#start" data-open-modal="start" data-modal-label="Монтаж TikTok"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="lnd-topic-link__text"><b>Монтаж TikTok</b><span>Динамичный монтаж в темпе трендов</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+                <li class="lnd-topic-link" data-lnd-reveal="up" style="--d:180ms"><a href="#start" data-open-modal="start" data-modal-label="Субтитры для удержания"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="15" x2="17" y2="15"/><line x1="7" y1="11" x2="13" y2="11"/></svg></span><span class="lnd-topic-link__text"><b>Субтитры для удержания</b><span>Крупные слова с акцентами</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+                <li class="lnd-topic-link" data-lnd-reveal="up"><a href="#start" data-open-modal="start" data-modal-label="Нарезка подкастов"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/></svg></span><span class="lnd-topic-link__text"><b>Нарезка подкастов</b><span>10 вирусных клипов из 1 эфира</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+                <li class="lnd-topic-link" data-lnd-reveal="up" style="--d:60ms"><a href="#start" data-open-modal="start" data-modal-label="Удалить паузы"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span class="lnd-topic-link__text"><b>Удалить паузы</b><span>Плотный ритм без «эээ» и воды</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+                <li class="lnd-topic-link" data-lnd-reveal="up" style="--d:120ms"><a href="#start" data-open-modal="start" data-modal-label="Кадр 9:16"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="lnd-topic-link__text"><b>Кадр 9:16</b><span>Умное слежение за лицом</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+                <li class="lnd-topic-link" data-lnd-reveal="up" style="--d:180ms"><a href="#start" data-open-modal="start" data-modal-label="Видеоредактор онлайн"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="14" x2="22" y2="14"/></svg></span><span class="lnd-topic-link__text"><b>Видеоредактор онлайн</b><span>Таймлайн и ИИ-помощник в браузере</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+              </ul>
+
+              <h3 class="lnd-scenarios__sub">Для кого</h3>
+              <ul class="lnd-topic-links">
+                <li class="lnd-topic-link" data-lnd-reveal="up"><a href="#start" data-open-modal="start" data-modal-label="Для блогеров"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></span><span class="lnd-topic-link__text"><b>Для блогеров</b><span>Рост просмотров и первые миллионы</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+                <li class="lnd-topic-link" data-lnd-reveal="up" style="--d:60ms"><a href="#start" data-open-modal="start" data-modal-label="Для экспертов"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span class="lnd-topic-link__text"><b>Для экспертов</b><span>Подписчики и заявки из Reels</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+                <li class="lnd-topic-link" data-lnd-reveal="up" style="--d:120ms"><a href="#start" data-open-modal="start" data-modal-label="Для контент-заводов"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15 8.5 22 9.3 17 14 18.2 21 12 17.5 5.8 21 7 14 2 9.3 9 8.5 12 2"/></svg></span><span class="lnd-topic-link__text"><b>Для контент-заводов</b><span>Десятки роликов в день без команды</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+                <li class="lnd-topic-link" data-lnd-reveal="up" style="--d:180ms"><a href="#start" data-open-modal="start" data-modal-label="Для бизнеса"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span class="lnd-topic-link__text"><b>Для бизнеса</b><span>Органический трафик без рекламного слива</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+              </ul>
+
+              <h3 class="lnd-scenarios__sub">ИИ и автоматизация</h3>
+              <ul class="lnd-topic-links lnd-topic-links--three">
+                <li class="lnd-topic-link" data-lnd-reveal="up"><a href="#editor"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="lnd-topic-link__text"><b>Чат с ИИ-режиссёром</b><span>Правки ролика словами и голосом</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+                <li class="lnd-topic-link" data-lnd-reveal="up" style="--d:60ms"><a href="#start" data-open-modal="start" data-modal-label="Массовый поток роликов"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="lnd-topic-link__text"><b>Массовый поток</b><span>Автоматическая сборка серий роликов</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+                <li class="lnd-topic-link" data-lnd-reveal="up" style="--d:120ms"><a href="#start" data-open-modal="start" data-modal-label="API для видео"><span class="lnd-topic-link__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span class="lnd-topic-link__text"><b>API для видео</b><span>Вертикальные ролики из твоего кода</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></a></li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- PRIVACY -->
+          <section class="lnd-privacy" aria-labelledby="privacy-title">
+            <div class="lnd-wrap lnd-privacy__inner" data-lnd-reveal="up">
+              <div class="lnd-privacy__head">
+                <span class="lnd-privacy__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <h2 id="privacy-title">Твои исходники принадлежат только тебе</h2>
+              </div>
+              <ul>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Файлы и рабочие каталоги хранятся зашифрованными (AES-256)</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Доступ к проекту есть только у владельца</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Исходники удаляются по сроку хранения, ролики удаляешь ты</li>
+                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8ff00" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Нейросеть получает файл только с твоего разрешения и на время операции</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- FAQ -->
+          <section class="lnd-section lnd-faq" id="faq" aria-labelledby="faq-title">
+            <div class="lnd-wrap lnd-faq__inner">
+              <div data-lnd-reveal="up"><h2 class="lnd-h2" id="faq-title">Вопросы</h2></div>
+              <div class="lnd-faq__list">
+                <details class="lnd-faq__item"><summary>Сколько стоит?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Первый проект бесплатный (с водяным знаком «ОХВАТ»). Дальше работают пакеты токенов или произвольное пополнение от 50 токенов: монтаж ролика до 90 секунд стоит 24 токена, от 129 ₽ за ролик в большом пакете. Обязательной подписки нет.</p></details>
+                <details class="lnd-faq__item"><summary>Какие студии есть в ОХВАТ?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><p>В приложении доступны четыре студии: ОХВАТ Video (автомонтаж и ИИ-режиссура на охваты), ОХВАТ Motion (рекламные интеграции с графикой), ОХВАТ Camera (съёмка сразу в проект) и ОХВАТ Sound (музыка, озвучка и сведение).</p></details>
+                <details class="lnd-faq__item"><summary>Поможет ли это реально вырасти и заработать?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Да! Главное в алгоритмах Reels, Shorts и TikTok — регулярность и удержание зрителя. ОХВАТ снимает рутину монтажа, чтобы ты выпускал в 5–10 раз больше сильных роликов, быстрее рос по просмотрам и выходил на первые миллионы с блога.</p></details>
+                <details class="lnd-faq__item"><summary>Какие видео подходят?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Любые с телефона или камеры: MP4, MOV, WebM и другие, до 10 файлов и 30 минут суммарно. Горизонтальные видео ИИ сам перекадрирует в 9:16 со слежением за лицом.</p></details>
+                <details class="lnd-faq__item"><summary>Сколько ждать готовый ролик?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Обычно несколько минут на ролик до минуты. Прогресс виден по этапам, вкладку можно закрыть: Telegram-бот @ohvatapp пришлёт уведомление, когда видео будет готово.</p></details>
+                <details class="lnd-faq__item"><summary>Можно ли поправить то, что сделал ИИ?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Да. В редакторе меняется всё: текст субтитров, порядок и границы фрагментов, графика, стиль, звук и дорожки. Правки и экспорт уже входят в стоимость монтажа.</p></details>
+                <details class="lnd-faq__item"><summary>На каких языках работает?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Распознаёт речь на русском, английском и других популярных языках. Субтитры можно быстро перевести для выхода на зарубежную аудиторию.</p></details>
+                <details class="lnd-faq__item"><summary>Что с водяным знаком?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Он есть только на бесплатном первом ролике. После первой оплаты пакета или пополнения этот ролик перерендерится без знака «ОХВАТ» бесплатно.</p></details>
+                <details class="lnd-faq__item"><summary>Где работает ОХВАТ?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><p>В браузере на компьютере и телефоне, а также внутри Telegram Mini App (@ohvatapp). Проекты синхронизируются автоматически.</p></details>
+                <details class="lnd-faq__item"><summary>Что будет, если монтаж не получится?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Токены резервируются при запуске и списываются только при успехе. Если что-то пойдёт не так, резерв снимается автоматически.</p></details>
+                <details class="lnd-faq__item"><summary>Как удалить мои данные?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary><p>Проект удаляется вместе с файлами в разделе «Параметры», аккаунт удаляется в профиле. Исходники и промежуточные файлы стираются сами по сроку хранения.</p></details>
+              </div>
+            </div>
+          </section>
+
+          <!-- FINAL CTA -->
+          <section class="lnd-section lnd-cinema lnd-final" aria-labelledby="final-title">
+            <div class="lnd-wrap lnd-final__inner" data-lnd-reveal="up">
+              <div class="ohv-portal-core" aria-hidden="true">
+                <div class="ohv-portal-core__aura"></div>
+                <span class="ohv-portal-core__ring ohv-portal-core__ring--outer"></span>
+                <span class="ohv-portal-core__ring ohv-portal-core__ring--inner"></span>
+                <div class="ohv-portal-core__tile">
+                  <img src="./assets/ohvat-icon.png" alt="" width="78" height="78" />
+                </div>
+              </div>
+
+              <h2 class="lnd-h2" id="final-title">Твой первый миллион <span class="ohv-accent">начинается с одного видео</span></h2>
+              <p class="lnd-lead">Создай первый ролик бесплатно. Регистрация за минуту, карта не нужна.</p>
+              <div class="lnd-final__actions">
+                <button type="button" class="lnd-btn lnd-btn--primary lnd-hero__btn-primary" data-open-modal="start" data-modal-label="Твой первый ролик — 0 ₽" data-lnd-magnetic="true" data-lnd-shine="true">
+                  <span>Создать видео бесплатно</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+                </button>
+                <a class="lnd-btn lnd-btn--ghost" href="#studios">Смотреть студии</a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="lnd-footer">
+        <div class="lnd-wrap">
+          <div class="lnd-footer__grid">
+            <div class="lnd-footer__brand">
+              <a class="lnd-logo" href="#top" aria-label="ОХВАТ">
+                <img src="./assets/ohvat-logo.png" alt="ОХВАТ" class="ohv-logo-img" width="210" height="63" />
+              </a>
+              <p>ИИ-студии для блогеров: видео на миллион просмотров, моушен-графика и звук в браузере и Telegram Mini App</p>
+            </div>
+
+            <nav aria-label="Возможности">
+              <h3>Возможности</h3>
+              <ul>
+                <li><a href="#editor" data-open-modal="start" data-modal-label="Монтаж Reels">Монтаж Reels</a></li>
+                <li><a href="#editor" data-open-modal="start" data-modal-label="Монтаж Shorts">Монтаж Shorts</a></li>
+                <li><a href="#editor" data-open-modal="start" data-modal-label="Монтаж TikTok">Монтаж TikTok</a></li>
+                <li><a href="#how">Субтитры для удержания</a></li>
+                <li><a href="#how">Нарезка подкастов</a></li>
+                <li><a href="#how">Удалить паузы</a></li>
+                <li><a href="#how">Кадр 9:16</a></li>
+                <li><a href="#editor">Видеоредактор онлайн</a></li>
+              </ul>
+            </nav>
+
+            <nav aria-label="Для кого">
+              <h3>Для кого</h3>
+              <ul>
+                <li><a href="#start" data-open-modal="start" data-modal-label="Для блогеров">Для блогеров</a></li>
+                <li><a href="#start" data-open-modal="start" data-modal-label="Для экспертов">Для экспертов</a></li>
+                <li><a href="#start" data-open-modal="start" data-modal-label="Для контент-заводов">Для контент-заводов</a></li>
+                <li><a href="#start" data-open-modal="start" data-modal-label="Для бизнеса">Для бизнеса</a></li>
+              </ul>
+              <h3 class="lnd-footer__docs">ИИ и автоматизация</h3>
+              <ul>
+                <li><a href="#editor">Чат с ИИ-режиссёром</a></li>
+                <li><a href="#start" data-open-modal="start" data-modal-label="Массовый поток">Массовый поток</a></li>
+                <li><a href="#start" data-open-modal="start" data-modal-label="API для видео">API для видео</a></li>
+              </ul>
+            </nav>
+
+            <div>
+              <h3>Продукт</h3>
+              <ul>
+                <li><a href="#how">Как работает</a></li>
+                <li><a href="#editor">Редактор</a></li>
+                <li><a href="#studios">Студии</a></li>
+                <li><a href="#devices">Устройства</a></li>
+                <li><a href="#pricing">Цены</a></li>
+                <li><a href="#login" data-open-modal="login">Войти</a></li>
+              </ul>
+              <h3 class="lnd-footer__docs">Контакты</h3>
+              <ul>
+                <li><a href="#start" data-open-modal="start" data-modal-label="Telegram @ohvatapp">Telegram: @ohvatapp</a></li>
+                <li><a href="#faq">Частые вопросы</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lnd-footer__bottom">
+            <span>© 2026 ОХВАТ. Все права защищены</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- QUICK-START / LOGIN MODAL (local interactive prototype) -->
+    <div class="ohv-modal" id="ohv-modal" role="dialog" aria-modal="true" aria-labelledby="ohv-modal-title" aria-hidden="true">
+      <div class="ohv-modal__backdrop" data-close-modal></div>
+      <div class="ohv-modal__dialog">
+        <button type="button" class="ohv-modal__close" data-close-modal aria-label="Закрыть">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <img src="./assets/ohvat-logo.png" alt="ОХВАТ" class="ohv-modal__logo" />
+        <div class="ohv-modal__pill" id="ohv-modal-pill">Бесплатный первый ролик</div>
+        <h3 class="ohv-modal__title" id="ohv-modal-title">Начни путь к миллиону просмотров</h3>
+        <p class="ohv-modal__desc" id="ohv-modal-desc">Оставь свой Telegram или почту — мы откроем доступ к демо-студии ОХВАТ и начислим бесплатный монтаж первого ролика.</p>
+
+        <form class="ohv-modal__form" id="ohv-modal-form">
+          <input type="text" class="ohv-modal__input" id="ohv-modal-contact" placeholder="@username в Telegram или email" required autocomplete="email" />
+          <button type="submit" class="lnd-btn lnd-btn--primary" style="width:100%;justify-content:center">
+            <span id="ohv-modal-submit">Создать видео бесплатно</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+
+        <div class="ohv-modal__success" id="ohv-modal-success">
+          <b>Готово!</b> Заявка сохранена в демо-режиме пробной версии сайта <b>ОХВАТ</b>. Твой первый ролик можно будет собрать сразу после подключения бэкенда.
+        </div>
+
+        <p class="ohv-modal__note">Демо-версия сайта ОХВАТ. Данные никуда не отправляются.</p>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
