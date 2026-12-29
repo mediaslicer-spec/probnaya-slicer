@@ -223,7 +223,7 @@ h3 .ohv-word-svg,
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
 }
 
-/* Primary CTA stays bold neon lime with crisp dark ink */
+/* Primary buttons: pure vibrant Neon Lime with crisp dark ink */
 .lnd-hero__text .lnd-hero__btn-primary,
 .lnd-final__actions .lnd-btn--primary,
 .lnd-btn--primary {
@@ -231,28 +231,29 @@ h3 .ohv-word-svg,
   color: #050605;
   font-weight: 700;
   border: 1px solid rgba(235, 255, 130, 0.45);
-  box-shadow: 0 10px 34px rgba(200, 255, 0, 0.34), 0 0 24px rgba(139, 83, 254, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 34px rgba(200, 255, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .lnd-btn--primary:hover {
   filter: brightness(1.06);
   transform: translateY(-1px);
-  box-shadow: 0 14px 42px rgba(200, 255, 0, 0.48), 0 0 32px rgba(139, 83, 254, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  box-shadow: 0 14px 42px rgba(200, 255, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-/* Secondary / ghost buttons gain electric violet hover highlight */
+/* Secondary / ghost buttons: neon green style (all buttons green except "Создать видео бесплатно") */
 .lnd-btn--ghost {
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #f6f9f2;
-  background: rgba(10, 10, 14, 0.68);
+  border: 1px solid rgba(200, 255, 0, 0.52);
+  color: #deff4d;
+  background: rgba(200, 255, 0, 0.12);
   backdrop-filter: blur(10px);
+  box-shadow: 0 6px 22px rgba(200, 255, 0, 0.14);
 }
 
 .lnd-btn--ghost:hover {
-  border-color: rgba(139, 83, 254, 0.68);
-  background: rgba(139, 83, 254, 0.16);
-  color: #e9d9ff;
-  box-shadow: 0 0 24px rgba(139, 83, 254, 0.26);
+  border-color: #c8ff00;
+  background: linear-gradient(135deg, #d8ff1c 0%, #c8ff00 55%, #9eef00 100%);
+  color: #050605;
+  box-shadow: 0 10px 30px rgba(200, 255, 0, 0.42);
 }
 
 /* Primary "Создать видео бесплатно" buttons in Electric Violet */

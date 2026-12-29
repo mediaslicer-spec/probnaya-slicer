@@ -760,21 +760,26 @@
     modalSuccess.classList.remove('is-visible');
     if (modalInput) modalInput.value = '';
 
+    const modalSubmitBtn = modalForm ? modalForm.querySelector('button[type="submit"]') : null;
+
     if (type === 'login') {
       setBrandHTML(modalPill, 'Личный кабинет ОХВАТ');
       setBrandHTML(modalTitle, 'Вход в студию');
       setBrandHTML(modalDesc, 'Введи свой Telegram или email, чтобы войти в проекты ОХВАТ (локальное демо).');
       modalSubmit.textContent = 'Войти в студию';
+      if (modalSubmitBtn) modalSubmitBtn.classList.remove('ohv-btn--violet');
     } else if (type === 'plan') {
       setBrandHTML(modalPill, label || 'Выбранный тариф');
       setBrandHTML(modalTitle, 'Подключить пакет ОХВАТ');
       setBrandHTML(modalDesc, 'Укажи Telegram или почту — закрепим выбранный тариф и откроем доступ к студиям.');
       modalSubmit.textContent = 'Продолжить';
+      if (modalSubmitBtn) modalSubmitBtn.classList.remove('ohv-btn--violet');
     } else {
       setBrandHTML(modalPill, label || 'Бесплатный первый ролик');
       setBrandHTML(modalTitle, 'Начни путь к миллиону просмотров');
       setBrandHTML(modalDesc, 'Оставь свой Telegram или почту — откроем доступ к демо-студии ОХВАТ и начислим бесплатный монтаж первого ролика.');
       modalSubmit.textContent = 'Создать видео бесплатно';
+      if (modalSubmitBtn) modalSubmitBtn.classList.add('ohv-btn--violet');
     }
 
     modal.classList.add('is-open');
