@@ -105,7 +105,7 @@ body {
 
 .ohv-logo-word {
   display: block;
-  height: 20px;
+  height: 19px;
   width: auto;
   fill: currentColor;
   filter: drop-shadow(0 0 12px rgba(139, 83, 254, 0.22));
@@ -153,7 +153,7 @@ body {
 
 .ohv-word-svg {
   display: block;
-  height: 0.78em;
+  height: 0.72em;
   width: auto;
   fill: currentColor;
   transform: translateY(-0.04em);
@@ -162,7 +162,7 @@ body {
 h2 .ohv-word-svg,
 h3 .ohv-word-svg,
 .ohv-studio-emblem__label .ohv-word-svg {
-  height: 0.82em;
+  height: 0.74em;
 }
 
 .lnd-studio-row__titles h3 .ohv-word-svg,
@@ -255,14 +255,99 @@ h3 .ohv-word-svg,
   box-shadow: 0 0 24px rgba(139, 83, 254, 0.26);
 }
 
-/* Hero stats: lime + subtle violet highlight on middle stat */
+/* Primary "Создать видео бесплатно" buttons in Electric Violet */
+.ohv-btn--violet,
+.lnd-hero__text .ohv-btn--violet,
+.lnd-final__actions .ohv-btn--violet,
+.lnd-menu__cta .ohv-btn--violet,
+.ohv-modal__form .ohv-btn--violet {
+  background: linear-gradient(135deg, #a270ff 0%, #8b53fe 52%, #6d28d9 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  border: 1px solid rgba(208, 182, 255, 0.48) !important;
+  box-shadow: 0 12px 36px rgba(139, 83, 254, 0.48), 0 0 24px rgba(139, 83, 254, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+.ohv-btn--violet:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 46px rgba(139, 83, 254, 0.64), 0 0 34px rgba(200, 255, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.48) !important;
+}
+
+/* Hero stats: 10× and 0 ₽ in Electric Violet, −90% in Neon Lime */
 .lnd-hero__stat dt {
-  color: #c8ff00;
+  color: #a77bff;
+  text-shadow: 0 0 22px rgba(139, 83, 254, 0.38);
 }
 
 .lnd-hero__stat:nth-child(2) dt {
+  color: #c8ff00;
+  text-shadow: 0 0 22px rgba(200, 255, 0, 0.32);
+}
+
+.lnd-hero__stat:nth-child(3) dt {
   color: #a77bff;
-  text-shadow: 0 0 20px rgba(139, 83, 254, 0.35);
+  text-shadow: 0 0 22px rgba(139, 83, 254, 0.38);
+}
+
+/* Restore original animation visibility & color harmonization */
+.lnd-exploded__pane--0 { border-color: rgba(200, 255, 0, 0.38); }
+.lnd-exploded__pane--1 { border-color: rgba(222, 255, 77, 0.44); }
+.lnd-exploded__pane--2 {
+  background: linear-gradient(145deg, rgba(139, 83, 254, 0.22) 0%, rgba(18, 12, 34, 0.32) 54%, rgba(200, 255, 0, 0.1) 100%) !important;
+  border-color: rgba(167, 123, 255, 0.5) !important;
+}
+.lnd-exploded__pane--3 {
+  background: linear-gradient(155deg, rgba(139, 83, 254, 0.16) 0%, rgba(10, 14, 18, 0.3) 55%, rgba(200, 255, 0, 0.14) 100%) !important;
+  border-color: rgba(167, 123, 255, 0.48) !important;
+}
+.lnd-exploded__laser {
+  background: linear-gradient(90deg, transparent 0%, #c8ff00 28%, #deff4d 50%, #8b53fe 76%, transparent 100%) !important;
+  box-shadow: 0 0 18px rgba(200, 255, 0, 0.7), 0 0 28px rgba(139, 83, 254, 0.55) !important;
+}
+.lnd-cedit__art-wrap {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.lnd-cedit__art-wrap svg {
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 24px rgba(139, 83, 254, 0.2));
+}
+.lnd-smorph__float {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  animation: 6.8s ease-in-out infinite lnd-smorph-float;
+}
+.lnd-portal__float {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  animation: 7.4s ease-in-out infinite lnd-portal-float;
+}
+.lnd-cedit__playhead {
+  transition: left 0.45s var(--lnd-ease);
+}
+.lnd-studio-row__titles h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26em;
+}
+/* Ensure paused offscreen animations save GPU without breaking initial reveal */
+.is-paused .lnd-smorph__float,
+.is-paused .lnd-portal__float,
+.is-paused .lnd-dev3d__float,
+.is-paused .lnd-dev3d__comet,
+.is-paused .lnd-dev3d__playhead,
+.is-paused .lnd-dev3d__tg-ring {
+  animation-play-state: paused !important;
+}
+.lnd-cedit__window .lnd-trio__caps.is-pop b {
+  animation: lnd-word-pop 0.55s var(--lnd-ease) calc(var(--wi, 0) * 110ms) both;
 }
 
 /* --------------------------------------------------------------------------

@@ -12,7 +12,7 @@
      Helper: render inline word "ОХВАТ" with the Reference 3 SVG wordmark
      ------------------------------------------------------------------------ */
   const BRAND_WORD_HTML =
-    '<span class="ohv-brand-word" aria-label="ОХВАТ"><svg class="ohv-word-svg" viewBox="0 0 582 100" aria-hidden="true"><use href="#ohv-wordmark"/></svg></span>';
+    '<span class="ohv-brand-word" aria-label="ОХВАТ"><svg class="ohv-word-svg" viewBox="0 0 734.5 100" aria-hidden="true"><use href="#ohv-wordmark"/></svg></span>';
 
   function escapeHTML(str) {
     return String(str)
@@ -375,10 +375,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Section #how — Exploded 4-Layer Switcher
+     6. Section #how — Exploded 4-Layer Switcher + hover focus lift
      ------------------------------------------------------------------------ */
   const layerRows = document.querySelectorAll('.lnd-exploded__row');
   const layerPanes = document.querySelectorAll('.lnd-exploded__pane');
+  const layerStage = document.querySelector('.lnd-exploded__stage');
   const layerCaption = document.getElementById('exploded-caption-text');
 
   function setLayer(idx) {
@@ -393,12 +394,25 @@
     layerPanes.forEach((pane, i) => {
       pane.classList.toggle('is-active', i === idx);
     });
+    if (layerStage) {
+      layerStage.classList.remove('has-focus', 'is-focus-0', 'is-focus-1', 'is-focus-2', 'is-focus-3');
+      layerStage.classList.add('has-focus', `is-focus-${idx}`);
+    }
   }
 
   layerRows.forEach((row) => {
-    row.addEventListener('click', () => {
-      const idx = Number(row.dataset.layerIdx || 0);
-      setLayer(idx);
+    const idx = Number(row.dataset.layerIdx || 0);
+    row.addEventListener('click', () => setLayer(idx));
+    row.addEventListener('mouseenter', () => {
+      if (layerStage) {
+        layerStage.classList.remove('has-focus', 'is-focus-0', 'is-focus-1', 'is-focus-2', 'is-focus-3');
+        layerStage.classList.add('has-focus', `is-focus-${idx}`);
+      }
+    });
+    row.addEventListener('mouseleave', () => {
+      if (layerStage) {
+        layerStage.classList.remove('has-focus', 'is-focus-0', 'is-focus-1', 'is-focus-2', 'is-focus-3');
+      }
     });
   });
 
@@ -471,12 +485,36 @@
     if (editorPlayhead) editorPlayhead.style.left = cfg.playhead;
   }
 
+  const editorModes = ['trim', 'captions', 'zoom'];
+  let editorAutoTimer = null;
+  let editorUserPaused = false;
+  let editorModeIdx = 1;
+
   trioCards.forEach((card) => {
-    card.addEventListener('click', () => setEditorMode(card.dataset.mode));
+    card.addEventListener('click', () => {
+      editorUserPaused = true;
+      setEditorMode(card.dataset.mode);
+    });
   });
   chatPrompts.forEach((btn) => {
-    btn.addEventListener('click', () => setEditorMode(btn.dataset.mode));
+    btn.addEventListener('click', () => {
+      editorUserPaused = true;
+      setEditorMode(btn.dataset.mode);
+    });
   });
+
+  const editorWin = document.querySelector('.lnd-cedit__window');
+  if (!prefersReduced && editorWin) {
+    editorWin.addEventListener('mouseenter', () => { editorUserPaused = true; });
+    editorWin.addEventListener('mouseleave', () => { editorUserPaused = false; });
+    editorAutoTimer = setInterval(() => {
+      if (editorUserPaused) return;
+      const r = editorWin.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      editorModeIdx = (editorModeIdx + 1) % editorModes.length;
+      setEditorMode(editorModes[editorModeIdx]);
+    }, 5200);
+  }
 
   /* ------------------------------------------------------------------------
      8. Section #studios — Four Studios Switcher (Lime + Electric Violet)
@@ -604,6 +642,104 @@
         dev3d.style.setProperty('--dev-tilt-x', '0deg');
       });
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     9b. Original-order viewport pause observer + scroll-linked choreography
+     ------------------------------------------------------------------------ */
+  if ('IntersectionObserver' in window) {
+    const pauseIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-paused', !entry.isIntersecting);
+        });
+      },
+      { rootMargin: '120px 0px' }
+    );
+    document.querySelectorAll('[data-lnd-pause="true"]').forEach((sec) => pauseIO.observe(sec));
+  }
+
+  if (!prefersReduced) {
+    const howSec = document.getElementById('how');
+    const trioEl = document.querySelector('.lnd-trio');
+    const editorSec = document.getElementById('editor');
+    const studiosSec = document.getElementById('studios');
+    const dev3dScroll = document.getElementById('devices-3d');
+    const portalEl = document.querySelector('.lnd-portal');
+    let scrollTick = false;
+
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function sectionProgress(el) {
+      if (!el) return 0;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      return clamp01((vh - r.top) / (vh + r.height));
+    }
+
+    function updateScrollChoreo() {
+      scrollTick = false;
+
+      // #how exploded 4-layer scroll-driven separation & laser scan
+      if (howSec && layerStage) {
+        const p = sectionProgress(howSec);
+        const explode = 0.25 + 0.75 * Math.sin(clamp01(p * 1.15) * Math.PI * 0.5);
+        const scan = clamp01((p - 0.12) / 0.76);
+        const dissolve = clamp01((p - 0.2) / 0.65);
+        layerStage.style.setProperty('--explode', explode.toFixed(3));
+        layerStage.style.setProperty('--scan', scan.toFixed(3));
+        layerStage.style.setProperty('--dissolve', dissolve.toFixed(3));
+      }
+
+      // #editor trio subtle horizontal parallax
+      if (editorSec && trioEl) {
+        const p = sectionProgress(editorSec);
+        trioEl.style.setProperty('--trio-parallax', ((p - 0.5) * 2).toFixed(3));
+      }
+
+      // #studios desktop scroll-linked tilt, glint & active studio sync
+      if (studiosSec && smorph && window.innerWidth >= 960) {
+        const p = sectionProgress(studiosSec);
+        smorph.style.setProperty('--smorph-rx', `${(8 - p * 12).toFixed(2)}deg`);
+        smorph.style.setProperty('--smorph-ry', `${(-8 + p * 16).toFixed(2)}deg`);
+        smorph.style.setProperty('--smorph-scale', (0.96 + Math.sin(p * Math.PI) * 0.06).toFixed(4));
+        smorph.style.setProperty('--smorph-glint', Math.sin(p * Math.PI).toFixed(3));
+
+        let bestIdx = currentStudio;
+        let bestDist = Infinity;
+        const mid = window.innerHeight * 0.45;
+        studioRows.forEach((row, i) => {
+          const r = row.getBoundingClientRect();
+          if (r.bottom < 80 || r.top > window.innerHeight - 60) return;
+          const d = Math.abs((r.top + r.height * 0.4) - mid);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = i;
+          }
+        });
+        if (bestIdx !== currentStudio) setStudio(bestIdx, false);
+      }
+
+      // #devices subtle scroll float
+      if (dev3dScroll) {
+        const p = sectionProgress(dev3dScroll);
+        dev3dScroll.style.setProperty('--dev-shift-y', `${((0.5 - p) * 22).toFixed(1)}px`);
+      }
+
+      // Final CTA portal scroll scale & tilt
+      if (portalEl) {
+        const p = sectionProgress(portalEl);
+        portalEl.style.setProperty('--portal-scale', (0.92 + Math.sin(p * Math.PI * 0.7) * 0.1).toFixed(3));
+        portalEl.style.setProperty('--portal-rx', `${((0.5 - p) * 8).toFixed(2)}deg`);
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTick) {
+        scrollTick = true;
+        requestAnimationFrame(updateScrollChoreo);
+      }
+    }, { passive: true });
+    updateScrollChoreo();
   }
 
   /* ------------------------------------------------------------------------
