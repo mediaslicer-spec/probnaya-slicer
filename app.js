@@ -1,10 +1,31 @@
 /* ==========================================================================
-   ОХВАТ — Автономный JS для интерактивности лендинга (без внешних библиотек)
+   ОХВАТ — Автономный JS для интерактивности лендинга
+   + WebGL-фон в стиле «лава-лампы» (Neon Lime + Electric Violet) с частичной
+     плавающей подсветкой на чисто чёрном фоне
    ========================================================================== */
 (function () {
   'use strict';
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ------------------------------------------------------------------------
+     Helper: render inline word "ОХВАТ" with the Reference 3 SVG wordmark
+     ------------------------------------------------------------------------ */
+  const BRAND_WORD_HTML =
+    '<span class="ohv-brand-word" aria-label="ОХВАТ"><svg class="ohv-word-svg" viewBox="0 0 582 100" aria-hidden="true"><use href="#ohv-wordmark"/></svg></span>';
+
+  function escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function setBrandHTML(el, text) {
+    if (!el) return;
+    el.innerHTML = escapeHTML(text).replace(/ОХВАТ/g, BRAND_WORD_HTML);
+  }
 
   /* ------------------------------------------------------------------------
      1. Header scroll state & progress bar
@@ -89,7 +110,6 @@
         io.observe(el);
       }
     });
-    // Safety fallback so nothing ever stays hidden
     setTimeout(() => revealEls.forEach(showEl), 1200);
   }
 
@@ -111,44 +131,247 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Ambient neon-lime particles on .lnd-atmo__canvas
+     5. Liquid Lava-Lamp Background (WebGL 1.0 shader + Canvas 2D fallback)
+        Pure black base + muted Neon Lime & Electric Violet liquid folds
+        + 3 drifting spotlight pools creating smooth partial illumination
      ------------------------------------------------------------------------ */
   const canvas = document.querySelector('.lnd-atmo__canvas');
-  if (canvas && !prefersReduced) {
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      let w = 0;
-      let h = 0;
-      const dots = Array.from({ length: 28 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: 1.0 + Math.random() * 2.2,
-        vx: (Math.random() - 0.5) * 0.00018,
-        vy: -0.0001 - Math.random() * 0.00022,
-        a: 0.12 + Math.random() * 0.28,
-      }));
-
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      }
-      resize();
-      window.addEventListener('resize', resize, { passive: true });
-
-      function tick() {
-        ctx.clearRect(0, 0, w, h);
-        for (const d of dots) {
-          d.x = (d.x + d.vx + 1) % 1;
-          d.y = (d.y + d.vy + 1) % 1;
-          ctx.beginPath();
-          ctx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(200, 255, 0, ${d.a})`;
-          ctx.fill();
-        }
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
+  if (canvas) {
+    const startedWebGL = initLavaWebGL(canvas);
+    if (!startedWebGL) {
+      initLavaFallback2D(canvas);
     }
+  }
+
+  function initLavaWebGL(cvs) {
+    const gl = cvs.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+    if (!gl) return false;
+
+    const vertSrc = `
+      attribute vec2 aPos;
+      void main() {
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }
+    `;
+
+    const fragSrc = `
+      precision highp float;
+      uniform vec2 uRes;
+      uniform float uTime;
+      uniform float uScroll;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+          u.y
+        );
+      }
+
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+        for (int i = 0; i < 4; i++) {
+          v += a * noise(p);
+          p = rot * p * 2.02;
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      void main() {
+        vec2 uv = gl_FragCoord.xy / uRes.xy;
+        float aspect = uRes.x / max(uRes.y, 1.0);
+        vec2 p = (uv - 0.5) * vec2(aspect, 1.0) * 1.9;
+        float t = uTime * 0.14;
+
+        // Gentle vertical drift tied subtly to scroll
+        p.y -= uScroll * 0.65;
+
+        // 2-stage domain warping for glossy lava-lamp liquid folds
+        vec2 q = vec2(
+          fbm(p + vec2(0.0, t * 0.9)),
+          fbm(p + vec2(5.2, 1.3 - t * 0.7))
+        );
+        vec2 r = vec2(
+          fbm(p + 2.35 * q + vec2(1.7, 9.2) + t * 0.55),
+          fbm(p + 2.35 * q + vec2(8.3, 2.8) - t * 0.45)
+        );
+        float f = fbm(p + 1.85 * r);
+
+        // Smooth molten ribbons / specular rim contours like Ref 4
+        float ridgeA = smoothstep(0.42, 0.56, abs(sin((f * 3.1 + r.x * 0.7) * 3.14159)));
+        float ridgeB = pow(clamp(1.0 - abs(sin((f * 2.7 - r.y * 0.6) * 3.14159)), 0.0, 1.0), 5.0);
+        float blob = smoothstep(0.32, 0.82, f);
+
+        // Dual palette: Neon Lime (#c8ff00) + Electric Violet (#8b53fe)
+        vec3 deepLime   = vec3(0.09, 0.22, 0.02);
+        vec3 neonLime   = vec3(0.72, 0.96, 0.05);
+        vec3 deepViolet = vec3(0.16, 0.05, 0.34);
+        vec3 elecViolet = vec3(0.54, 0.32, 0.99);
+
+        float colorMix = smoothstep(0.28, 0.74, q.x * 0.65 + r.y * 0.35 + sin(t * 0.5) * 0.08);
+        vec3 baseCol = mix(deepLime, deepViolet, colorMix);
+        vec3 rimCol  = mix(neonLime, elecViolet, smoothstep(0.25, 0.78, 1.0 - colorMix + 0.15 * sin(t * 0.7 + p.x)));
+
+        vec3 fluid = baseCol * blob * 0.85 + rimCol * (ridgeB * 0.72 + (1.0 - ridgeA) * 0.18);
+
+        // Dynamic partial illumination: 3 drifting soft light pools revealing & hiding folds
+        vec2 l1 = vec2(0.5 + 0.34 * sin(uTime * 0.17), 0.42 + 0.28 * cos(uTime * 0.13));
+        vec2 l2 = vec2(0.5 + 0.38 * cos(uTime * 0.11 + 2.1), 0.62 + 0.26 * sin(uTime * 0.15 + 1.0));
+        vec2 l3 = vec2(0.5 + 0.26 * sin(uTime * 0.09 + 4.3), 0.28 + 0.24 * cos(uTime * 0.12 + 3.2));
+
+        vec2 d1 = (uv - l1) * vec2(aspect * 0.85, 1.0);
+        vec2 d2 = (uv - l2) * vec2(aspect * 0.85, 1.0);
+        vec2 d3 = (uv - l3) * vec2(aspect * 0.85, 1.0);
+
+        float light1 = exp(-dot(d1, d1) * 4.2);
+        float light2 = exp(-dot(d2, d2) * 3.6);
+        float light3 = exp(-dot(d3, d3) * 5.0);
+
+        // Muted illumination envelope so text always stays ultra crisp
+        float illumination = 0.065 + 0.36 * light1 + 0.30 * light2 + 0.22 * light3;
+
+        // Soft edge vignette keeps corners deeply black
+        float vig = smoothstep(1.25, 0.25, length((uv - 0.5) * vec2(1.05, 1.15)));
+        vec3 col = fluid * illumination * (0.58 + 0.42 * vig);
+
+        // Slight filmic softness & pitch-black floor
+        col = clamp(col, 0.0, 0.44);
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `;
+
+    function compile(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        gl.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, vertSrc);
+    const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+    if (!vs || !fs) return false;
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+
+    gl.useProgram(prog);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+    const aPos = gl.getAttribLocation(prog, 'aPos');
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    const uRes = gl.getUniformLocation(prog, 'uRes');
+    const uTime = gl.getUniformLocation(prog, 'uTime');
+    const uScroll = gl.getUniformLocation(prog, 'uScroll');
+
+    function resize() {
+      const scale = Math.min(window.devicePixelRatio || 1, 1.25) * 0.72;
+      const w = Math.max(320, Math.floor(window.innerWidth * scale));
+      const h = Math.max(240, Math.floor(window.innerHeight * scale));
+      if (cvs.width !== w || cvs.height !== h) {
+        cvs.width = w;
+        cvs.height = h;
+      }
+      gl.viewport(0, 0, w, h);
+    }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    let smoothScroll = 0;
+    const start = performance.now();
+
+    function render(now) {
+      const elapsed = (now - start) * 0.001;
+      const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const targetS = (window.scrollY || 0) / maxS;
+      smoothScroll += (targetS - smoothScroll) * 0.08;
+
+      gl.uniform2f(uRes, cvs.width, cvs.height);
+      gl.uniform1f(uTime, prefersReduced ? 4.2 : elapsed + 4.2);
+      gl.uniform1f(uScroll, smoothScroll);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+      if (!prefersReduced) requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+    return true;
+  }
+
+  function initLavaFallback2D(cvs) {
+    const ctx = cvs.getContext('2d');
+    if (!ctx) return;
+
+    const blobs = [
+      { cx: 0.25, cy: 0.3, r: 0.42, c: 'rgba(200, 255, 0, 0.16)', sx: 0.13, sy: 0.09, p: 0.0 },
+      { cx: 0.76, cy: 0.38, r: 0.46, c: 'rgba(139, 83, 254, 0.18)', sx: 0.11, sy: 0.12, p: 1.8 },
+      { cx: 0.42, cy: 0.76, r: 0.44, c: 'rgba(139, 83, 254, 0.14)', sx: 0.08, sy: 0.11, p: 3.1 },
+      { cx: 0.72, cy: 0.78, r: 0.38, c: 'rgba(200, 255, 0, 0.13)', sx: 0.10, sy: 0.08, p: 4.5 },
+    ];
+
+    function resize() {
+      cvs.width = Math.max(320, Math.floor(window.innerWidth * 0.7));
+      cvs.height = Math.max(240, Math.floor(window.innerHeight * 0.7));
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const start = performance.now();
+    function frame(now) {
+      const t = prefersReduced ? 2.0 : (now - start) * 0.001;
+      const w = cvs.width;
+      const h = cvs.height;
+      const m = Math.max(w, h);
+
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.globalCompositeOperation = 'lighter';
+      for (const b of blobs) {
+        const x = (b.cx + Math.sin(t * b.sx + b.p) * 0.22) * w;
+        const y = (b.cy + Math.cos(t * b.sy + b.p) * 0.18) * h;
+        const rad = b.r * m;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+        g.addColorStop(0, b.c);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Soft sweeping darkness mask (partial illumination)
+      ctx.globalCompositeOperation = 'source-over';
+      const lx = (0.5 + 0.32 * Math.sin(t * 0.15)) * w;
+      const ly = (0.48 + 0.24 * Math.cos(t * 0.12)) * h;
+      const mask = ctx.createRadialGradient(lx, ly, m * 0.06, lx, ly, m * 0.62);
+      mask.addColorStop(0, 'rgba(0,0,0,0.0)');
+      mask.addColorStop(1, 'rgba(0,0,0,0.68)');
+      ctx.fillStyle = mask;
+      ctx.fillRect(0, 0, w, h);
+
+      if (!prefersReduced) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
 
   /* ------------------------------------------------------------------------
@@ -256,13 +479,13 @@
   });
 
   /* ------------------------------------------------------------------------
-     8. Section #studios — Four Studios Switcher
+     8. Section #studios — Four Studios Switcher (Lime + Electric Violet)
      ------------------------------------------------------------------------ */
   const studioAccents = [
     { accent: '#c8ff00', glow: 'rgba(200, 255, 0, 0.34)', ring: 'rgba(200, 255, 0, 0.52)' },
-    { accent: '#a3ff47', glow: 'rgba(163, 255, 71, 0.32)', ring: 'rgba(163, 255, 71, 0.50)' },
-    { accent: '#59f58b', glow: 'rgba(89, 245, 139, 0.30)', ring: 'rgba(89, 245, 139, 0.48)' },
-    { accent: '#e8ff5a', glow: 'rgba(232, 255, 90, 0.32)', ring: 'rgba(232, 255, 90, 0.50)' },
+    { accent: '#8b53fe', glow: 'rgba(139, 83, 254, 0.36)', ring: 'rgba(139, 83, 254, 0.56)' },
+    { accent: '#deff4d', glow: 'rgba(222, 255, 77, 0.32)', ring: 'rgba(222, 255, 77, 0.50)' },
+    { accent: '#a77bff', glow: 'rgba(167, 123, 255, 0.36)', ring: 'rgba(167, 123, 255, 0.54)' },
   ];
 
   let currentStudio = 0;
@@ -304,7 +527,6 @@
     if (studioPrev) studioPrev.disabled = currentStudio === 0;
     if (studioNext) studioNext.disabled = currentStudio === 3;
 
-    // On mobile horizontal carousel, scroll selected studio card into view
     if (syncScroll && studioList && studioList.scrollWidth > studioList.clientWidth + 10) {
       const target = studioRows[currentStudio];
       if (target) {
@@ -385,7 +607,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. Quick-Start / Login Modal
+     10. Quick-Start / Login Modal (uses brand SVG wordmark for "ОХВАТ")
      ------------------------------------------------------------------------ */
   const modal = document.getElementById('ohv-modal');
   const modalPill = document.getElementById('ohv-modal-pill');
@@ -403,19 +625,19 @@
     if (modalInput) modalInput.value = '';
 
     if (type === 'login') {
-      modalPill.textContent = 'Личный кабинет ОХВАТ';
-      modalTitle.textContent = 'Вход в студию';
-      modalDesc.textContent = 'Введи свой Telegram или email, чтобы войти в проекты ОХВАТ (локальное демо).';
+      setBrandHTML(modalPill, 'Личный кабинет ОХВАТ');
+      setBrandHTML(modalTitle, 'Вход в студию');
+      setBrandHTML(modalDesc, 'Введи свой Telegram или email, чтобы войти в проекты ОХВАТ (локальное демо).');
       modalSubmit.textContent = 'Войти в студию';
     } else if (type === 'plan') {
-      modalPill.textContent = label || 'Выбранный тариф';
-      modalTitle.textContent = 'Подключить пакет ОХВАТ';
-      modalDesc.textContent = 'Укажи Telegram или почту — закрепим выбранный тариф и откроем доступ к студиям.';
+      setBrandHTML(modalPill, label || 'Выбранный тариф');
+      setBrandHTML(modalTitle, 'Подключить пакет ОХВАТ');
+      setBrandHTML(modalDesc, 'Укажи Telegram или почту — закрепим выбранный тариф и откроем доступ к студиям.');
       modalSubmit.textContent = 'Продолжить';
     } else {
-      modalPill.textContent = label || 'Бесплатный первый ролик';
-      modalTitle.textContent = 'Начни путь к миллиону просмотров';
-      modalDesc.textContent = 'Оставь свой Telegram или почту — откроем доступ к демо-студии ОХВАТ и начислим бесплатный монтаж первого ролика.';
+      setBrandHTML(modalPill, label || 'Бесплатный первый ролик');
+      setBrandHTML(modalTitle, 'Начни путь к миллиону просмотров');
+      setBrandHTML(modalDesc, 'Оставь свой Telegram или почту — откроем доступ к демо-студии ОХВАТ и начислим бесплатный монтаж первого ролика.');
       modalSubmit.textContent = 'Создать видео бесплатно';
     }
 
